@@ -2,34 +2,25 @@
 <h1 class="half-page">
 Choose From the Following Recommendations for the {{category}} Category:
 </h1>
-
-@if (recommendedProducts && recommendedProducts.length > 0 )
-{
+@if (recommendedProducts && recommendedProducts.length > 0) {
   <div class="container">
-    <div class="card">
-              <h5 class="card-title">{{recommendedProducts[0]?.product}}</h5>
-              <h5>{{recommendedProducts[0]?.price}}</h5>
-              <button class="btn" (click)="purchaseItem(0)">Choose</button>
-        </div>
-
-        <div class="card">
-              <h5 class="card-title">{{recommendedProducts[1]?.product}}</h5>
-              <h5>{{recommendedProducts[1]?.price}}</h5>
-              <button class="btn" (click)="purchaseItem(1)">Choose</button>
-            </div>
-            
-            <div class="card">
-              <h5 class="card-title">{{recommendedProducts[2]?.product}}</h5>
-              <h5>{{recommendedProducts[2]?.price}}</h5>
-              <button class="btn" (click)="purchaseItem(2)">Choose</button>
-        </div>
-
-    </div>
-    @if (success)
-    {
-      <h3>Purchase is successfully done</h3>
+    @for (product of recommendedProducts; track $index) {
+      <div class="card">
+        <h5 class="card-title">{{ product.product }}</h5>
+        <h5>{{ product.price }}</h5>
+        <button class="btn" (click)="purchaseItem($index)">
+          Choose
+        </button>
+      </div>
     }
-  }
+  </div>
+}
+
+@if (success)
+{
+      <h3>Purchase is successfully done</h3>
+}
+  
 <p class="justificationDiv">
    {{justification}}
 </p>
